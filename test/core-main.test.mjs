@@ -578,7 +578,7 @@ test('manifest: id omnino-omninosync, legacyIds kept, readable name different fr
 	)
 	const pkg = JSON.parse(await readFile(`${MODULE_DIR}/package.json`, 'utf8'))
 	assert.equal(pkg.name, 'companion-module-omnino-omninosync')
-	assert.equal(pkg.version, '1.0.0')
+	assert.equal(pkg.version, '1.0.1')
 	assert.equal(pkg.homepage, 'https://omninosync.com')
 	assert.equal(pkg.repository.url, manifest.repository)
 	assert.equal(pkg.bugs.url, manifest.bugs)
