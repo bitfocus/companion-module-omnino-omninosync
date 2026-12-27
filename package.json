@@ -1,6 +1,6 @@
 {
-	"name": "companion-module-eventsync-server",
-	"version": "0.9.9",
+	"name": "companion-module-omnino-omninosync",
+	"version": "1.0.0",
 	"main": "dist/main.js",
 	"type": "module",
 	"scripts": {
@@ -11,18 +11,19 @@
 		"build:main": "tsc -p tsconfig.build.json",
 		"dev": "tsc -p tsconfig.build.json --watch",
 		"lint:raw": "eslint",
-		"lint": "run lint:raw ."
+		"lint": "run lint:raw .",
+		"test": "run build && node --test --test-concurrency=1 \"test/*.test.mjs\""
 	},
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/bitfocus/companion-module-eventsync-server.git"
+		"url": "git+https://github.com/bitfocus/companion-module-omnino-omninosync.git"
 	},
-	"author": "EventSync",
+	"author": "Omnino",
 	"license": "MIT",
 	"bugs": {
-		"url": "https://github.com/bitfocus/companion-module-eventsync-server/issues"
+		"url": "https://github.com/bitfocus/companion-module-omnino-omninosync/issues"
 	},
-	"homepage": "https://eventsync.co.uk",
+	"homepage": "https://omninosync.com",
 	"engines": {
 		"node": "^22.20",
 		"yarn": "^4"

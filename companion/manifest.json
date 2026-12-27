@@ -1,16 +1,17 @@
 {
-	"id": "eventsync-server",
-	"name": "eventsync-server",
-	"shortname": "EventSync",
-	"description": "Control EventSync from Bitfocus Companion. Trigger cues, manage modules, and monitor show status from Stream Deck.",
+	"$schema": "../node_modules/@companion-module/base/assets/manifest.schema.json",
+	"id": "omnino-omninosync",
+	"name": "Omnino OmninoSync",
+	"shortname": "omninosync",
+	"description": "Control OmninoSync from Bitfocus Companion: fire and follow cues, watch countdowns, run screens' volume, brightness and blackout, and see server and screen health on Stream Deck.",
 	"version": "0.0.0",
 	"license": "MIT",
-	"repository": "git+https://github.com/bitfocus/companion-module-eventsync-server.git",
-	"bugs": "https://github.com/bitfocus/companion-module-eventsync-server/issues",
+	"repository": "git+https://github.com/bitfocus/companion-module-omnino-omninosync.git",
+	"bugs": "https://github.com/bitfocus/companion-module-omnino-omninosync/issues",
 	"maintainers": [
 		{
-			"name": "EventSync",
-			"email": "support@eventsync.co.uk"
+			"name": "Omnino",
+			"email": "support@omnino.com"
 		}
 	],
 	"runtime": {
@@ -19,8 +20,8 @@
 		"apiVersion": "0.0.0",
 		"entrypoint": "../dist/main.js"
 	},
-	"legacyIds": [],
-	"manufacturer": "EventSync",
-	"products": ["EventSync Server"],
-	"keywords": ["show-control", "cue", "osc", "event"]
+	"legacyIds": ["eventsync-server"],
+	"manufacturer": "Omnino",
+	"products": ["OmninoSync"],
+	"keywords": ["show-control", "cue", "playback", "video", "screens", "sync"]
 }

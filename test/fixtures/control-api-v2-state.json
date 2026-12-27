@@ -1,0 +1,212 @@
+{
+	"distribution": {
+		"active": true,
+		"autoDistributeRunning": true,
+		"done": 40,
+		"failed": 1,
+		"files": 1,
+		"progress": 0.7321428571428571,
+		"receiving": 6,
+		"total": 56,
+		"waiting": 2
+	},
+	"groups": [
+		{
+			"blackout": false,
+			"colour": "#3478F6",
+			"connected": 23,
+			"displayOrder": 0,
+			"id": "1E27281D-C1DC-4309-80C3-F01F9354BAAD",
+			"identifying": 0,
+			"lockedStackId": "B0330A4C-DF05-4DDD-A373-5F51A3FFE80F",
+			"lockedToModule": false,
+			"lowBattery": 0,
+			"lowestBattery": 0.31,
+			"muted": false,
+			"name": "Tables",
+			"offline": 1,
+			"reportedBrightness": 0.8,
+			"reportedVolume": 0.6,
+			"screens": 24,
+			"showing": "playback",
+			"volume": 0.6
+		},
+		{
+			"blackout": true,
+			"brightness": 1,
+			"connected": 4,
+			"displayOrder": 1,
+			"id": "2C103AB5-AFC4-4119-AB9C-ACD6F5060C13",
+			"identifying": 1,
+			"lockedToModule": false,
+			"lowBattery": 0,
+			"muted": true,
+			"name": "Bar",
+			"offline": 0,
+			"reportedBrightness": 1,
+			"reportedVolume": 0,
+			"screens": 4,
+			"showing": "colour"
+		}
+	],
+	"modules": [
+		{
+			"available": true,
+			"enabled": false,
+			"id": "7850783F-09D7-4F77-92C0-4F48D87C579F",
+			"name": "Countdown Timer"
+		},
+		{
+			"available": false,
+			"enabled": false,
+			"id": "9638D041-3E06-48D1-ABE7-84284538CC32",
+			"name": "Locked Module",
+			"requiredLicence": "Example"
+		},
+		{
+			"available": true,
+			"enabled": false,
+			"id": "53E1C61A-FB69-4420-98EF-87CC29C28D67",
+			"name": "Polling"
+		},
+		{
+			"available": true,
+			"enabled": false,
+			"id": "FCAD350C-1CFF-4984-B3A0-6A9B0A465BD3",
+			"name": "Word Cloud"
+		}
+	],
+	"operatorMenu": {
+		"enabled": false,
+		"passcodeProtected": true
+	},
+	"screens": {
+		"allMuted": false,
+		"connected": 27,
+		"criticalBattery": 0,
+		"identifying": 1,
+		"lowBattery": 0,
+		"lowestBattery": 0.31,
+		"lowestBatteryScreen": "Table 12",
+		"offline": 1,
+		"total": 28,
+		"ungrouped": 0
+	},
+	"stacks": [
+		{
+			"atEnd": false,
+			"cueCount": 3,
+			"cues": [
+				{
+					"id": "7E6ACDAA-19FD-4950-BB5E-F3EBB978C747",
+					"name": "Walk-in",
+					"position": 1,
+					"type": "playback"
+				},
+				{
+					"id": "569C93C4-BC5E-4066-AF11-AB8DD9B2A2B9",
+					"name": "Keynote",
+					"position": 2,
+					"type": "colour"
+				},
+				{
+					"id": "8EAE0F8D-C60E-465F-A2EC-49F68EC45629",
+					"name": "Awards",
+					"position": 3,
+					"type": "image"
+				}
+			],
+			"currentCue": "Walk-in",
+			"currentCueId": "7E6ACDAA-19FD-4950-BB5E-F3EBB978C747",
+			"currentCueIndex": 1,
+			"id": "B0330A4C-DF05-4DDD-A373-5F51A3FFE80F",
+			"name": "Main",
+			"nextCue": "Awards",
+			"nextCueId": "8EAE0F8D-C60E-465F-A2EC-49F68EC45629",
+			"nextCueIndex": 3,
+			"playbackState": "playing",
+			"runningCueIds": ["7E6ACDAA-19FD-4950-BB5E-F3EBB978C747"],
+			"standbyCue": "Keynote",
+			"standbyCueId": "569C93C4-BC5E-4066-AF11-AB8DD9B2A2B9",
+			"standbyIndex": 2,
+			"videoDuration": 120,
+			"videoLoops": false,
+			"videoTimeRemaining": 119.99743725
+		},
+		{
+			"atEnd": false,
+			"cueCount": 2,
+			"cues": [
+				{
+					"id": "CA100B3B-7D8D-41F8-96E4-A3F586ABB381",
+					"name": "Hold for applause",
+					"position": 1,
+					"type": "wait"
+				},
+				{
+					"id": "78B21109-0671-4C7E-87A2-29625D402089",
+					"name": "House lights",
+					"position": 2,
+					"type": "colour"
+				}
+			],
+			"currentCue": "Hold for applause",
+			"currentCueId": "CA100B3B-7D8D-41F8-96E4-A3F586ABB381",
+			"currentCueIndex": 1,
+			"id": "64F191DC-FD31-4B51-8E2E-995FD86652B2",
+			"name": "Stage",
+			"playbackState": "paused",
+			"runningCueIds": ["CA100B3B-7D8D-41F8-96E4-A3F586ABB381"],
+			"standbyCue": "House lights",
+			"standbyCueId": "78B21109-0671-4C7E-87A2-29625D402089",
+			"standbyIndex": 2,
+			"waitDuration": 90,
+			"waitTimeRemaining": 89.99959113385736
+		}
+	],
+	"system": {
+		"apiVersion": 2,
+		"autoDistribute": true,
+		"capabilities": [
+			"requestId",
+			"unsupportedReply",
+			"stackId",
+			"cueId",
+			"standby",
+			"reset",
+			"pausedState",
+			"countdownTotals",
+			"control",
+			"systemSettings",
+			"moduleId",
+			"levels",
+			"blackout",
+			"identify",
+			"screens",
+			"distribution",
+			"operatorMenu",
+			"focusPersisted"
+		],
+		"connectedDevices": 0,
+		"controlEpoch": 0,
+		"controlState": "inControl",
+		"globalCueBufferMs": 200,
+		"inControl": true,
+		"licensesAvailable": 0,
+		"licensesUsed": 0,
+		"peer": {
+			"connected": true,
+			"lastSyncSecondsAgo": 4,
+			"role": "backup",
+			"syncStatus": "synced"
+		},
+		"role": "main",
+		"serverVersion": "1.0.63"
+	},
+	"transport": {
+		"focusedStack": "Main",
+		"focusedStackId": "B0330A4C-DF05-4DDD-A373-5F51A3FFE80F",
+		"mode": "following"
+	},
+	"type": "stateUpdate"
+}
