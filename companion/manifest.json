@@ -20,7 +20,7 @@
 		"apiVersion": "0.0.0",
 		"entrypoint": "../dist/main.js"
 	},
-	"legacyIds": ["eventsync-server"],
+	"legacyIds": [],
 	"manufacturer": "Omnino",
 	"products": ["OmninoSync"],
 	"keywords": ["show-control", "cue", "playback", "video", "screens", "sync"]

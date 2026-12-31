@@ -19,6 +19,11 @@ export interface ModuleSecrets {
 }
 
 const DEFAULT_PORT = 8001
+/** The ports the OmninoSync Dashboard accepts for Show Control. */
+const MIN_PORT = 1024
+const MAX_PORT = 65535
+/** Regex.HOSTNAME, or nothing: the backup server is optional, and Companion checks an empty field against its regex too. */
+const HOSTNAME_OR_EMPTY = Regex.HOSTNAME.replace('/^', '/^$|^')
 const DEFAULTS: ModuleConfig = {
 	host: '',
 	port: DEFAULT_PORT,
@@ -39,9 +44,9 @@ export function normalizeConfig(raw: Partial<ModuleConfig> | undefined): ModuleC
 	const r: Partial<Record<keyof ModuleConfig, unknown>> = raw ?? {}
 	return {
 		host: text(r.host, DEFAULTS.host).trim(),
-		port: whole(r.port, DEFAULTS.port, 1, 65535),
+		port: whole(r.port, DEFAULTS.port, MIN_PORT, MAX_PORT),
 		backupHost: text(r.backupHost, DEFAULTS.backupHost).trim(),
-		backupPort: whole(r.backupPort, DEFAULTS.backupPort, 1, 65535),
+		backupPort: whole(r.backupPort, DEFAULTS.backupPort, MIN_PORT, MAX_PORT),
 		livenessSeconds: whole(r.livenessSeconds, DEFAULTS.livenessSeconds, 3, 30),
 		goGuardMs: whole(r.goGuardMs, DEFAULTS.goGuardMs, 0, 2000),
 		cueListPageSize: whole(r.cueListPageSize, DEFAULTS.cueListPageSize, 1, 32),
@@ -113,8 +118,8 @@ export function getConfigFields(): SomeCompanionConfigField[] {
 			label: 'WebSocket Port',
 			width: 4,
 			default: DEFAULT_PORT,
-			min: 1024,
-			max: 65535,
+			min: MIN_PORT,
+			max: MAX_PORT,
 			tooltip: 'The WebSocket port in Dashboard > Settings > Show Control (default 8001)',
 		},
 		{
@@ -140,6 +145,7 @@ export function getConfigFields(): SomeCompanionConfigField[] {
 			label: 'Backup server IP',
 			width: 8,
 			default: '',
+			regex: HOSTNAME_OR_EMPTY,
 			tooltip: "The backup server's address on the show-control network. Leave empty with no backup server.",
 		},
 		{
@@ -148,8 +154,8 @@ export function getConfigFields(): SomeCompanionConfigField[] {
 			label: 'Backup WebSocket Port',
 			width: 4,
 			default: DEFAULT_PORT,
-			min: 1024,
-			max: 65535,
+			min: MIN_PORT,
+			max: MAX_PORT,
 			tooltip: "The WebSocket port in the backup server's Dashboard > Settings > Show Control (default 8001)",
 		},
 		{

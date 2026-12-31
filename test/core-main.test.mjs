@@ -19,7 +19,7 @@ import {
 } from './lib/core-harness.mjs'
 import { upgradeScripts } from './lib/load-main.mjs'
 
-const { normalizeConfig, connectionFieldsChanged } = await import(distUrl('config.js'))
+const { normalizeConfig, connectionFieldsChanged, getConfigFields } = await import(distUrl('config.js'))
 
 const upgrades = (mock) => mock.httpRequests.filter((r) => r.upgrade).length
 const defs = (inst) => ({ ...inst.__calls })
@@ -421,6 +421,30 @@ test('a host with spaces is trimmed', async () => {
 	}
 })
 
+test('the settings form: the backup address is a host name or empty, and a port has the same limits there as in the module', () => {
+	const field = (id) => getConfigFields().find((f) => f.id === id)
+	// As Companion checks a text field: an empty one too, against '/.../'
+	const accepts = (id, value) => {
+		const [, body, flags] = /^\/(.*)\/(.*)$/.exec(field(id).regex)
+		return new RegExp(body, flags).test(value)
+	}
+	for (const id of ['host', 'backupHost']) {
+		for (const good of ['10.0.0.6', 'backup.local', 'mac-studio'])
+			assert.equal(accepts(id, good), true, `${id} ${good}`)
+		for (const bad of ['10.0.0,6', '10.0.0.6:8001', 'ws://10.0.0.6', 'backup mac', ' ']) {
+			assert.equal(accepts(id, bad), false, `${id} ${bad}`)
+		}
+	}
+	assert.equal(accepts('host', ''), false)
+	assert.equal(accepts('backupHost', ''), true, 'the form can be saved without a backup server')
+	for (const id of ['port', 'backupPort']) {
+		const { min, max } = field(id)
+		assert.deepEqual([min, max], [1024, 65535])
+		assert.equal(normalizeConfig({ [id]: 1 })[id], min)
+		assert.equal(normalizeConfig({ [id]: 99999 })[id], max)
+	}
+})
+
 test('structureKey: definitions are rebuilt on a rename, not on a countdown tick; cuesKey: actions, feedbacks and presets on a cue rename', async () => {
 	const mock = await startMock()
 	mock.startCue('Main Stage', 1) // a countdown that ticks every state
@@ -561,13 +585,13 @@ test('destroy terminates the links and clears every timer', async () => {
 	await mock.stop()
 })
 
-test('manifest: id omnino-omninosync, legacyIds kept, readable name different from the id', async () => {
+test('manifest: id omnino-omninosync, no earlier ids, readable name different from the id', async () => {
 	const manifest = JSON.parse(await readFile(`${MODULE_DIR}/companion/manifest.json`, 'utf8'))
 	assert.equal(manifest.id, 'omnino-omninosync')
 	assert.equal(manifest.name, 'Omnino OmninoSync')
 	assert.notEqual(manifest.name, manifest.id)
 	assert.equal(manifest.shortname, 'omninosync')
-	assert.deepEqual(manifest.legacyIds, ['eventsync-server'])
+	assert.deepEqual(manifest.legacyIds, [], 'nothing was distributed under another id; the build tool requires the list')
 	assert.equal(manifest.version, '0.0.0', 'the build writes the version of package.json')
 	assert.equal(manifest.repository, 'git+https://github.com/bitfocus/companion-module-omnino-omninosync.git')
 	assert.equal(manifest.bugs, 'https://github.com/bitfocus/companion-module-omnino-omninosync/issues')
@@ -578,7 +602,7 @@ test('manifest: id omnino-omninosync, legacyIds kept, readable name different fr
 	)
 	const pkg = JSON.parse(await readFile(`${MODULE_DIR}/package.json`, 'utf8'))
 	assert.equal(pkg.name, 'companion-module-omnino-omninosync')
-	assert.equal(pkg.version, '1.0.1')
+	assert.equal(pkg.version, '1.0.2')
 	assert.equal(pkg.homepage, 'https://omninosync.com')
 	assert.equal(pkg.repository.url, manifest.repository)
 	assert.equal(pkg.bugs.url, manifest.bugs)
